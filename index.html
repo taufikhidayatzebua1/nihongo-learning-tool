@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Taufik Nihonggo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>タウフィクさんは日本語を勉強しています.</h1>
+      <h2>Taufik Sedang Belajar Bahasa Jepang.</h2>
+
+      <!-- Dark/Light Mode Button -->
+      <button id="themeToggleButton" onclick="toggleTheme()">
+        <svg width="30" height="30">
+          <path
+            fill="currentColor"
+            d="
+              M 23, 5
+              A 12 12 0 1 0 23, 25
+              A 12 12 0 0 1 23, 5"
+          />
+        </svg>
+      </button>
+
+      <input type="file" id="excelFile" accept=".xlsx, .xls" />
+      <button id="buttonReadExcel" onclick="readExcel()">Read Data</button>
+      <input type="file" id="excelFile2" accept=".xlsx, .xls" />
+      <button id="buttonReadExcel2" onclick="readExcel2()">Read Data 2</button>
+      <button id="consoleButton">Console</button>
+      <!-- Tombol untuk mengacak -->
+      <button onclick="shuffleData()" id="shuffleButton" style="display: none">
+        Shuffle Data
+      </button>
+      <!-- Tombol Show/Hide Button Area -->
+      <button
+        id="toggleButtonArea"
+        style="display: none; background-color: #2196f3"
+        onclick="toggleButtonArea()"
+      >
+        Tab
+      </button>
+      <button
+        id="toggleDataInline"
+        style="display: none; background-color: #f44336"
+      >
+        Teks
+      </button>
+
+      <div id="buttonArea"></div>
+
+      <div class="searchArea" id="searchArea">
+        <div>
+          <label for="rowsPerPageInput" id="rowsPerPageLabel"
+            >Rows per page:
+          </label>
+          <input type="number" id="rowsPerPageInput" value="20" min="1" />
+        </div>
+
+        <!-- Input untuk mengubah ukuran font -->
+        <div>
+          <label for="fontSizeInput">Font Size (px):</label>
+          <input type="number" id="fontSizeInput" value="14" />
+        </div>
+
+        <!-- Input pencarian pertama -->
+        <div>
+          <label for="searchInput1">Search 1: </label>
+          <input type="text" id="searchInput1" placeholder="Search" />
+        </div>
+
+        <!-- Input pencarian kedua -->
+        <div>
+          <label for="searchInput2">Search 2: </label>
+          <input type="text" id="searchInput2" placeholder="Search" />
+        </div>
+      </div>
+
+      <div id="showDataInline"></div>
+
+      <table id="excelDataTable" class="table"></table>
+      <div id="pagination"></div>
+      <p id="currentPageDisplay"></p>
+      <!-- Input untuk memilih halaman -->
+      <div>
+        <label for="pageInput" id="goToPageLabel" style="display: none"
+          >Go to page:
+        </label>
+        <input type="number" id="pageInput" min="1" style="display: none" />
+        <button id="goToPageButton" style="display: none">Go</button>
+      </div>
+
+      <button
+        id="deleteDataButton"
+        style="background-color: #f44336; display: none"
+      >
+        Delete Data
+      </button>
+      <button
+        id="deleteDataButton2"
+        style="background-color: #f44336; display: none"
+      >
+        Delete Data 2
+      </button>
+
+      <!-- Menampilkan halaman saat ini -->
+    </div>
+    <div id="detailModal" class="modal">
+      <span class="close-button">&times;</span>
+      <div id="modalContent" class="modal-content"></div>
+    </div>
+
+    <div id="relatedModal" class="modal">
+      <span class="close-button2">&times;</span>
+      <div id="relatedModalContent" class="modal-content"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.1/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

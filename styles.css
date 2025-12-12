@@ -1,0 +1,501 @@
+body {
+  font-family: "Arial", sans-serif;
+  background-color: #f0f0f0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  text-align: center;
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: 90%;
+  max-width: 1200px;
+}
+
+input[type="file"] {
+  margin: 20px 0;
+}
+
+button {
+  padding: 10px 20px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+button:hover {
+  background-color: #45a049;
+}
+
+#result {
+  margin-top: 20px;
+  font-size: 16px;
+  white-space: pre-wrap;
+}
+
+table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+}
+
+table,
+th,
+td {
+  border: 1px solid #ddd;
+}
+
+th,
+td {
+  padding: 10px;
+  text-align: center;
+}
+
+th {
+  background-color: #f2f2f2;
+}
+
+.hideData {
+  display: none;
+}
+
+h1 {
+  font-size: 3rem;
+  margin-bottom: -20px;
+}
+
+input[type="file"] {
+  margin: 20px 0;
+  padding: 10px;
+  font-size: 1rem;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+  width: 100%;
+  max-width: 300px;
+}
+
+input[type="number"],
+input[type="text"] {
+  padding: 10px;
+  font-size: 1rem;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+  margin-bottom: 10px;
+  width: 100%;
+  max-width: 150px;
+}
+
+button {
+  padding: 10px 20px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin: 10px;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #45a049;
+}
+
+button:disabled {
+  background-color: #aaa;
+  cursor: not-allowed;
+}
+
+#result {
+  margin-top: 20px;
+  font-size: 16px;
+  white-space: pre-wrap;
+  color: #333;
+}
+
+table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+table,
+th,
+td {
+  border: 1px solid #ddd;
+}
+
+th,
+td {
+  padding: 12px 15px;
+  text-align: center;
+}
+
+th {
+  background-color: #f2f2f2;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+td {
+  font-size: 1rem;
+  color: #555;
+}
+
+td.hideData {
+  display: none;
+}
+
+#pagination {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+#pagination button {
+  padding: 8px 12px;
+  margin: 0 5px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+}
+
+#pagination button:hover {
+  background-color: #45a049;
+}
+
+#pagination button.active {
+  background-color: #388e3c;
+}
+
+#pagination button:disabled {
+  background-color: #aaa;
+  cursor: not-allowed;
+}
+
+label {
+  font-size: 1rem;
+  margin-bottom: 5px;
+}
+
+#searchInput::placeholder {
+  color: #888;
+}
+
+#buttonReadExcel {
+  background-color: #4caf50;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+#buttonReadExcel:hover {
+  background-color: #45a049;
+}
+
+#buttonReadExcel:disabled {
+  background-color: #aaa;
+  cursor: not-allowed;
+}
+
+#shuffleButton {
+  background-color: #4caf50;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+#shuffleButton:hover {
+  background-color: #45a049;
+}
+
+#shuffleButton:disabled {
+  background-color: #aaa;
+  cursor: not-allowed;
+}
+
+#goToPageButton {
+  background-color: #4caf50;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+#goToPageButton:hover {
+  background-color: #45a049;
+}
+
+#goToPageButton:disabled {
+  background-color: #aaa;
+  cursor: not-allowed;
+}
+
+.searchArea {
+  display: none; /* Initially hide the search area */
+  justify-content: space-between; /* Distribute the elements with space between them */
+  align-items: center; /* Align items vertically centered */
+  flex-wrap: wrap; /* Allow elements to wrap on smaller screens */
+  gap: 20px; /* Add space between elements */
+  margin-bottom: 20px; /* Optional, for better spacing from the table */
+}
+
+.searchArea.show {
+  display: flex; /* Show the search area after data is loaded */
+}
+
+/* Light Mode Styles */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f9;
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+}
+
+button {
+  padding: 10px 20px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+button:hover {
+  background-color: #45a049;
+}
+
+table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+}
+
+table,
+th,
+td {
+  border: 1px solid #ddd;
+}
+
+th,
+td {
+  padding: 10px;
+  text-align: center;
+}
+
+th {
+  background-color: #f2f2f2;
+}
+
+#themeToggleButton {
+  position: fixed; /* Memungkinkan kita untuk memposisikan tombol secara bebas */
+  top: 20px; /* Menempatkan tombol 10px dari atas container */
+  right: 20px; /* Menempatkan tombol 10px dari kanan container */
+  background-color: #2196f390;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+}
+
+#themeToggleButton:hover {
+  background-color: #444;
+}
+
+.searchArea {
+  margin-top: 20px;
+}
+
+/* Dark Mode Styles */
+body.dark-mode {
+  background-color: #2c2c2c;
+  color: #f4f4f9;
+}
+
+.container.dark-mode {
+  background-color: #333;
+  color: #f4f4f9;
+}
+
+button.dark-mode {
+  background-color: #666;
+}
+
+button.dark-mode:hover {
+  background-color: #555;
+}
+
+table.dark-mode,
+table.dark-mode th,
+table.dark-mode td {
+  border: 1px solid #444;
+}
+
+table.dark-mode th {
+  background-color: #444;
+  color: #fff;
+}
+
+table.dark-mode td {
+  background-color: #333;
+  color: #ddd;
+}
+
+#themeToggleButton.dark-mode {
+  background-color: #f4f4f9;
+  color: #333;
+}
+
+#themeToggleButton.dark-mode:hover {
+  background-color: #ddd;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.modal-content {
+  background-color: #fff;
+  margin: 15% auto;
+  padding: 20px;
+  border: 1px solid #888;
+  width: 60%;
+  border-radius: 8px;
+  box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.3);
+  position: relative; /* Untuk memastikan tombol close bisa diposisikan relatif ke modal */
+}
+
+.close-button {
+  color: #fff;
+  position: absolute; /* Posisi absolut agar bisa ditempatkan di sudut modal */
+  top: 10px; /* Jarak dari atas modal */
+  right: 10px; /* Jarak dari sisi kanan modal */
+  font-size: 50px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.close-button:hover,
+.close-button:focus {
+  color: black;
+  text-decoration: none;
+}
+
+.detail-cell {
+  width: 3px;
+}
+
+/* Small detail button */
+.detail-button {
+  padding: 3px 6px;
+  font-size: 10px;
+  border: none;
+  background-color: #2196f3;
+  color: white;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.detail-button:hover {
+  background-color: #0056b3;
+}
+
+.character {
+  font-size: 50px;
+  text-align: center;
+  font-weight: bolder;
+  margin-bottom: 20px;
+}
+
+.detailContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start; /* Elemen sejajar di bagian atas */
+  border-radius: 5px; /* Opsional: tambahkan radius untuk estetika */
+}
+
+.sentence-example {
+  font-size: 20px;
+  text-align: center;
+  font-weight: bolder;
+  letter-spacing: 2px; /* Menambahkan gap antar huruf */
+  margin-bottom: 15px;
+}
+
+.modal-content.dark-mode {
+  background-color: #333;
+  color: #f4f4f9;
+}
+
+@media (max-width: 768px) {
+  body {
+    justify-content: flex-start; /* Untuk menghindari centering vertikal pada HP */
+  }
+
+  .container {
+    width: 100%; /* Penuh horizontal */
+    border-radius: 0; /* Hilangkan border-radius untuk fullscreen */
+    margin: 0; /* Hilangkan margin */
+  }
+
+  .modal-content {
+    width: 80%;
+  }
+
+  .modal {
+    padding-top: 150px;
+  }
+
+  #themeToggleButton {
+    position: fixed; /* Memungkinkan kita untuk memposisikan tombol secara bebas */
+    top: 20px; /* Menempatkan tombol 10px dari atas container */
+    right: 20px; /* Menempatkan tombol 10px dari kanan container */
+    background-color: #2196f390;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+  }
+}
+
+#buttonReadExcel {
+  background-color: #eaac02;
+}
+#buttonReadExcel2 {
+  background-color: #eaac02;
+}
